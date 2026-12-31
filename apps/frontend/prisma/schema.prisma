@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  REPLIED
+}
+
+model User {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  passwordHash String
+  name         String
+  role         Role           @default(EDITOR)
+  isActive     Boolean        @default(true)
+  lastLoginAt  DateTime?
+  
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid())
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  replacedBy String?
+  
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@map("refresh_tokens")
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  title       String
+  category    String
+  description String   @db.Text
+  metric      String?
+  nodes       Int?
+  status      String
+  isFeatured  Boolean  @default(false)
+  images      String[]
+  videoUrl    String?
+  githubUrl   String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("projects")
+}
+
+model ContactMessage {
+  id               String        @id @default(uuid())
+  affiliation      String
+  operatorName     String
+  email            String
+  systemOfInterest String
+  message          String        @db.Text
+  status           MessageStatus @default(UNREAD)
+
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@map("contact_messages")
+}
+
+model Testimonial {
+  id          String   @id @default(uuid())
+  quote       String   @db.Text
+  name        String
+  role        String
+  company     String
+  /** Private: used only to verify the submitter, never shown on the site. */
+  email       String
+  linkedinUrl String?
+  consent     Boolean  @default(false)
+  published   Boolean  @default(false)
+  sortOrder   Int      @default(0)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+/** Fixed-window request counters for rate limiting (see src/lib/rate-limit.ts). */
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@map("rate_limits")
+}

@@ -1,0 +1,3 @@
+{
+  "extends": ["@company-platform/eslint-config", "next/core-web-vitals"]
+}
