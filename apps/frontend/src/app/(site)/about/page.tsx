@@ -6,7 +6,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata = pageMeta({
   title: 'About',
   description:
-    'Voxel Labs is a Colombo-based engineering team building computer vision, robotics and machine learning systems for manufacturing, FMCG and warehousing.',
+    'Senvis Labs is a Colombo-based engineering team building computer vision, robotics and machine learning systems for manufacturing, FMCG and warehousing.',
   path: '/about',
 });
 

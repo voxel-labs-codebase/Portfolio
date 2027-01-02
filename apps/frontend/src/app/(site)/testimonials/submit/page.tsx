@@ -4,7 +4,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata = {
   ...pageMeta({
     title: 'Share your experience',
-    description: 'Worked with Voxel Labs? Tell us how it went.',
+    description: 'Worked with Senvis Labs? Tell us how it went.',
     path: '/testimonials/submit',
   }),
   robots: { index: false, follow: false },

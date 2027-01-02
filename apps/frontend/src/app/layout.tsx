@@ -2,7 +2,6 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
-import { Analytics } from '@vercel/analytics/next';
 import { themeInitScript } from '../components/theme/theme';
 import { SITE, SITE_URL } from '../lib/site';
 import { pageMeta } from '../lib/seo';
@@ -37,7 +36,6 @@ export default function RootLayout({
       </head>
       <body className="font-sans min-h-screen antialiased">
         {children}
-        <Analytics />
       </body>
     </html>
   );

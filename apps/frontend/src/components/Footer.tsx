@@ -29,8 +29,8 @@ export default function Footer() {
           {/* Brand column */}
           <div className="flex flex-col gap-4 lg:col-span-2 lg:max-w-[340px]">
             <Link href="/" className="flex flex-row items-center gap-3 no-underline w-fit">
-              <img src="/logo-icon.png" alt="" className="w-6 h-6 object-contain" />
-              <span className="text-fg text-lg font-semibold tracking-[-0.02em]">Voxel Labs</span>
+              <img src="/logo-mark.svg" alt="" className="w-6 h-6 object-contain" />
+              <span className="text-fg text-lg font-semibold tracking-[-0.02em]">Senvis Labs</span>
             </Link>
             <p className="text-fgMuted text-sm leading-relaxed">
               Computer vision, robotics and edge AI for manufacturing, FMCG and warehousing. From proof of concept to supported deployment.

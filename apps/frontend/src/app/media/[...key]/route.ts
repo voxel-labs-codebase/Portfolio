@@ -8,7 +8,8 @@ const SAFE_KEY = /^[A-Za-z0-9/_.-]+$/;
 
 // GET /media/projects/<file> — streams a project image from the private bucket.
 // Keys are unique per upload, so the response is cached for a year by browsers and the CDN.
-export async function GET(_request: Request, { params }: { params: { key: string[] } }) {
+export async function GET(_request: Request, props: { params: Promise<{ key: string[] }> }) {
+  const params = await props.params;
   const key = params.key.join('/');
   if (!key.startsWith(ALLOWED_PREFIX) || !SAFE_KEY.test(key) || key.includes('..')) {
     return new Response('Not found', { status: 404 });

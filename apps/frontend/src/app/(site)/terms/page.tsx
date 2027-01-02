@@ -5,7 +5,7 @@ import { SITE } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'Terms of use',
-  description: 'The terms that apply when you use the Voxel Labs website.',
+  description: 'The terms that apply when you use the Senvis Labs website.',
   path: '/terms',
 });
 

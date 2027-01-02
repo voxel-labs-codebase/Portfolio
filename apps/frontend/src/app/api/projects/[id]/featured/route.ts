@@ -4,7 +4,8 @@ import { revalidatePath } from 'next/cache';
 import { requireAuth } from '@/lib/auth';
 
 // PATCH /api/projects/[id]/featured — Toggle featured flag
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const { error } = await requireAuth(request);
   if (error) return error;
 

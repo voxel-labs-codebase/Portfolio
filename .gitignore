@@ -9,3 +9,6 @@ coverage/
 apps/backend/generated/
 seed.ts*
 
+.open-next/
+.wrangler/
+.dev.vars*

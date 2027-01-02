@@ -35,7 +35,7 @@ export default function AboutContent({ children }: { children: React.ReactNode }
               Building the intelligent systems of tomorrow
             </h1>
             <p className="lead animate-fade-in-delay-1">
-              Voxel Labs is a Colombo-based engineering company working in computer vision, robotics and machine
+              Senvis Labs is a Colombo-based engineering company working in computer vision, robotics and machine
               learning. We build systems for manufacturers, FMCG producers and warehouses: inspection on the
               production line, robots that move material, and models that run on hardware at the site.
               We are a small founding team of engineers, which means the people you talk to are the people who build it.
@@ -58,7 +58,7 @@ export default function AboutContent({ children }: { children: React.ReactNode }
       {/* Team Section */}
       <section id="team" className="w-full flex flex-col items-center py-24 md:py-32 px-6 md:px-10">
         <div className="container-site flex flex-col gap-12">
-          <h2 className="h-section animate-fade-in-up">The team behind Voxel Labs</h2>
+          <h2 className="h-section animate-fade-in-up">The team behind Senvis Labs</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {TEAM.map(({ name, image, role, bio, linkedin }, i) => (
