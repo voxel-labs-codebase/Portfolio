@@ -25,7 +25,11 @@
   "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "373efd27b2444a9a89c3651adcc5e8e4" }],
   "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
-  "d1_databases": [{ "binding": "NEXT_TAG_CACHE_D1", "database_name": "voxel-labs-portfolio-tags", "database_id": "5ba05c9b-108d-461b-9529-b8ef616a6f4a" }]
-  // Custom domain, once it is on Cloudflare:
-  // "routes": [{ "pattern": "example.com", "custom_domain": true }]
+  "d1_databases": [{ "binding": "NEXT_TAG_CACHE_D1", "database_name": "voxel-labs-portfolio-tags", "database_id": "5ba05c9b-108d-461b-9529-b8ef616a6f4a" }],
+  // www is redirected to the bare domain in worker.ts.
+  "routes": [
+    { "pattern": "senvislabs.com", "custom_domain": true },
+    { "pattern": "www.senvislabs.com", "custom_domain": true }
+  ],
+  "workers_dev": true
 }

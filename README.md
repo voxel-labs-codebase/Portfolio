@@ -111,5 +111,6 @@ Values in a local `.env` are used while building but are stripped from the Worke
 (`scripts/strip-env.mjs`). Set both build-time variables in the shell, or in Workers Builds,
 so a deployment is not pre-rendered from a development database.
 
-To use a custom domain, add it to Cloudflare, set `routes` in `wrangler.jsonc`, set
-`NEXT_PUBLIC_SITE_URL` to it and deploy again.
+The site is served at https://senvislabs.com. To change the domain, add the new one to
+Cloudflare, update `routes` in `wrangler.jsonc`, the `www` redirect in `worker.ts` and
+`NEXT_PUBLIC_SITE_URL`, then deploy again.

@@ -82,7 +82,7 @@ export async function sendTestimonialNotification(data: TestimonialPayload): Pro
     secure: port === 465,
     auth: { user, pass },
   });
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://voxel-labs-portfolio.bus-tracker-app.workers.dev').replace(/\/+$/, '');
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://senvislabs.com').replace(/\/+$/, '');
   try {
     await transporter.sendMail({
       from: `"Senvis Labs Website" <${user}>`,

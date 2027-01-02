@@ -6,11 +6,11 @@
 
 const trimSlash = (s: string) => s.replace(/\/+$/, '');
 
-/** Canonical site URL. Set NEXT_PUBLIC_SITE_URL to the custom domain once it is live. */
+/** Canonical site URL. NEXT_PUBLIC_SITE_URL overrides it at build time. */
 export const SITE_URL = trimSlash(
   process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
-    'https://voxel-labs-portfolio.bus-tracker-app.workers.dev',
+    'https://senvislabs.com',
 );
 
 export const SITE = {

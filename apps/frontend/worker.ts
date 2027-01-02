@@ -1,4 +1,5 @@
-// Worker entry point: the OpenNext build plus two things it does not do itself.
+// Worker entry point: the OpenNext build plus three things it does not do itself.
+//  - www is redirected to the bare domain.
 //  - next/image reads root-relative sources from static assets only, so uploaded project
 //    images (/media/..., a route) are fetched from the app instead.
 //  - Worker responses are not cached by the CDN, so /media responses are cached here.
@@ -27,6 +28,11 @@ async function cachedMedia(request: Request, url: URL, env: Env, ctx: Ctx): Prom
 const worker = {
   async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(request.url);
+    if (url.hostname === 'www.senvislabs.com') {
+      url.hostname = 'senvislabs.com';
+      return Response.redirect(url.toString(), 308);
+    }
+
     if (request.method === 'GET' && isMedia(url.pathname)) return cachedMedia(request, url, env, ctx);
 
     if (url.pathname === '/_next/image') {
