@@ -9,19 +9,20 @@ import { prisma } from '@/lib/prisma';
  * the request is allowed (fail open): availability beats strictness for a website.
  */
 
-let tableReady: Promise<unknown> | null = null;
-const ensureTable = () =>
-  (tableReady ??= prisma
-    .$executeRawUnsafe(
-      `CREATE TABLE IF NOT EXISTS "rate_limits" ("key" TEXT PRIMARY KEY, "count" INTEGER NOT NULL, "resetAt" TIMESTAMP(3) NOT NULL)`,
-    )
-    .catch((err) => {
-      tableReady = null;
-      throw err;
-    }));
+// A flag rather than a shared promise: on Workers a request must not await I/O started by another.
+let tableReady = false;
+async function ensureTable() {
+  if (tableReady) return;
+  await prisma.$executeRawUnsafe(
+    `CREATE TABLE IF NOT EXISTS "rate_limits" ("key" TEXT PRIMARY KEY, "count" INTEGER NOT NULL, "resetAt" TIMESTAMP(3) NOT NULL)`,
+  );
+  tableReady = true;
+}
 
 export function clientIp(request: NextRequest) {
   return (
+    // Set by Cloudflare itself; the other two can be forged by the visitor there.
+    request.headers.get('cf-connecting-ip') ||
     request.headers.get('x-real-ip') ||
     request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
     'unknown'

@@ -118,7 +118,7 @@ export default function TestimonialForm() {
           className="mt-1 h-4 w-4 accent-[rgb(var(--accent))] shrink-0"
         />
         <span>
-          I agree that Voxel Labs may publish this testimonial on its website with my name, role and company.
+          I agree that Senvis Labs may publish this testimonial on its website with my name, role and company.
           My email stays private and is only used to confirm the submission.
         </span>
       </label>

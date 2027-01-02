@@ -2,14 +2,14 @@
 
 // Content Security Policy. Inline scripts are needed for Next.js bootstrapping, the
 // theme script and JSON-LD; everything else is limited to this origin plus YouTube
-// embeds and Vercel Analytics.
+// embeds and Cloudflare Web Analytics.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "connect-src 'self' https://cloudflareinsights.com",
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
   "worker-src 'self' blob:",
   "media-src 'self' blob:",
@@ -38,14 +38,12 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   poweredByHeader: false,
-  // Allow fonts to fail gracefully in Docker build environment
-  optimizeFonts: false,
+  serverExternalPackages: ['@filebase/sdk', '@aws-sdk/client-s3', '@smithy/core'],
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   experimental: {
-    serverComponentsExternalPackages: ['@filebase/sdk', '@aws-sdk/client-s3', '@smithy/core'],
     optimizePackageImports: ['@phosphor-icons/react'],
   },
   async headers() {

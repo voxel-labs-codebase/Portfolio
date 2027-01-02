@@ -4,10 +4,11 @@ import { pageMeta } from '@/lib/seo';
 export const metadata = pageMeta({
   title: 'Contact',
   description:
-    'Book a free 30-minute feasibility call with Voxel Labs or send us a message about your computer vision, robotics or machine learning project.',
+    'Book a free 30-minute feasibility call with Senvis Labs or send us a message about your computer vision, robotics or machine learning project.',
   path: '/contact',
 });
 
-export default function ContactPage({ searchParams }: { searchParams: { topic?: string } }) {
+export default async function ContactPage(props: { searchParams: Promise<{ topic?: string }> }) {
+  const searchParams = await props.searchParams;
   return <ContactContent topic={searchParams.topic} />;
 }

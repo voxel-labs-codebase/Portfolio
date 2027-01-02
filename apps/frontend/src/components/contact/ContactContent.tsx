@@ -34,7 +34,7 @@ const DETAILS: { label: string; value: string; href?: string; icon: Icon }[] = [
   ...(SITE.registrationNumber
     ? [{ label: 'Company registration', value: SITE.registrationNumber, icon: Buildings }]
     : []),
-  { label: 'LinkedIn', value: 'Voxel Labs Innovations', href: SITE.social.linkedin, icon: LinkedinLogo },
+  { label: 'LinkedIn', value: SITE.name, href: SITE.social.linkedin, icon: LinkedinLogo },
   ...(SITE.social.github ? [{ label: 'GitHub', value: SITE.social.github.replace(/^https?:\/\//, ''), href: SITE.social.github, icon: GithubLogo }] : []),
 ];
 

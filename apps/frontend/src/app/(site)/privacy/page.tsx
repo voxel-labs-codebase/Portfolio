@@ -4,7 +4,7 @@ import { SITE } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'Privacy policy',
-  description: 'How Voxel Labs collects, uses and protects the personal data you share through this website.',
+  description: 'How Senvis Labs collects, uses and protects the personal data you share through this website.',
   path: '/privacy',
 });
 

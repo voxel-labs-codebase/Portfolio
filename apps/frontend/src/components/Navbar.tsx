@@ -36,9 +36,9 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link href="/" className="flex flex-row items-center gap-3 no-underline group">
-          <img src="/logo-icon.png" alt="" className="w-6 h-6 object-contain" />
+          <img src="/logo-mark.svg" alt="" className="w-6 h-6 object-contain" />
           <span className="text-fg text-lg font-semibold tracking-[-0.02em] whitespace-nowrap">
-            Voxel Labs
+            Senvis Labs
           </span>
         </Link>
 

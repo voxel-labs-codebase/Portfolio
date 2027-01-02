@@ -41,7 +41,7 @@ export async function sendContactNotification(data: ContactPayload): Promise<boo
 
   try {
     await transporter.sendMail({
-      from: `"Voxel Labs Website" <${user}>`,
+      from: `"Senvis Labs Website" <${user}>`,
       to: process.env.CONTACT_TO_EMAIL || 'voxellabs.info@gmail.com',
       replyTo: `"${data.operatorName.replace(/"/g, '')}" <${data.email}>`,
       subject: `New inquiry from ${data.operatorName} (${data.affiliation})`,
@@ -82,10 +82,10 @@ export async function sendTestimonialNotification(data: TestimonialPayload): Pro
     secure: port === 465,
     auth: { user, pass },
   });
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://voxel-lab.vercel.app').replace(/\/+$/, '');
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://voxel-labs-portfolio.bus-tracker-app.workers.dev').replace(/\/+$/, '');
   try {
     await transporter.sendMail({
-      from: `"Voxel Labs Website" <${user}>`,
+      from: `"Senvis Labs Website" <${user}>`,
       to: process.env.CONTACT_TO_EMAIL || 'voxellabs.info@gmail.com',
       replyTo: data.email,
       subject: `New testimonial from ${data.name} (${data.company}) awaiting review`,

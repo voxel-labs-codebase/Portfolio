@@ -1,0 +1,31 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "voxel-labs-portfolio",
+  // Voxel Labs account; stops a deploy from landing in another logged-in account.
+  "account_id": "4093b53fd8ffb89fdaacb0905760c715",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // SMTP_PASS is optional: without it, contact messages are saved but not emailed.
+  // Deploying fails if one of these is missing. Locally, only the names listed here are read from .dev.vars.
+  "secrets": {
+    "required": [
+      "DATABASE_URL", "JWT_ACCESS_SECRET",
+      "S3_ENDPOINT", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY", "S3_BUCKET_NAME",
+      "SMTP_USER", "CONTACT_TO_EMAIL"
+    ]
+  },
+  "observability": { "enabled": true },
+  // Must match "name" above; used to re-render cached pages in the background.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "voxel-labs-portfolio" }],
+  // next/image resizing
+  "images": { "binding": "IMAGES" },
+  // Page cache (KV), time-based revalidation (Durable Object) and revalidatePath (D1)
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "373efd27b2444a9a89c3651adcc5e8e4" }],
+  "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
+  "d1_databases": [{ "binding": "NEXT_TAG_CACHE_D1", "database_name": "voxel-labs-portfolio-tags", "database_id": "5ba05c9b-108d-461b-9529-b8ef616a6f4a" }]
+  // Custom domain, once it is on Cloudflare:
+  // "routes": [{ "pattern": "example.com", "custom_domain": true }]
+}

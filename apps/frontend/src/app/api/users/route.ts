@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAdmin } from '@/lib/auth';
-import bcrypt from 'bcryptjs';
+import { hashPassword } from '@/lib/password';
 
 // GET /api/users — Admin only: list all users
 export async function GET(request: NextRequest) {
@@ -29,12 +29,16 @@ export async function POST(request: NextRequest) {
 
   const data = await request.json();
 
+  if (!data.email || !data.password) {
+    return NextResponse.json({ message: 'Email and password are required' }, { status: 400 });
+  }
+
   const existing = await prisma.user.findUnique({ where: { email: data.email } });
   if (existing) {
     return NextResponse.json({ message: 'User with this email already exists' }, { status: 409 });
   }
 
-  const passwordHash = await bcrypt.hash(data.password || 'password123', 12);
+  const passwordHash = await hashPassword(data.password);
 
   const newUser = await prisma.user.create({
     data: {

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { signAccessToken, hashToken, generateRefreshToken, setRefreshCookie, msFromDuration } from '@/lib/auth';
-import bcrypt from 'bcryptjs';
+import { verifyPassword } from '@/lib/password';
 import { clientIp, hit, tooMany } from '@/lib/rate-limit';
 
 export async function POST(request: NextRequest) {
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Verify password
-    const passwordValid = await bcrypt.compare(password, user.passwordHash);
+    const passwordValid = await verifyPassword(password, user.passwordHash);
     if (!passwordValid) {
       return NextResponse.json({ message: 'Invalid credentials' }, { status: 401 });
     }

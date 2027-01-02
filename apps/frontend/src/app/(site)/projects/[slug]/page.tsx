@@ -20,10 +20,13 @@ export async function generateStaticParams() {
 
 const summary = (text: string) => (text.length > 160 ? `${text.slice(0, 157).trimEnd()}...` : text);
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const project = await getProjectBySlug(params.slug);
   if (!project) return { title: 'Project not found' };
-  const og = `/og?${new URLSearchParams({ title: project.title, kicker: `Case study · ${project.category}` })}`;
+  // The project's cover, resized for share cards; pageMeta falls back to the site card.
+  const cover = project.images?.[0];
+  const og = cover?.startsWith('/') ? `/_next/image?${new URLSearchParams({ url: cover, w: '1200', q: '75' })}` : cover;
   return pageMeta({
     title: project.title,
     description: summary(project.description),
@@ -41,7 +44,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-export default async function CaseStudyPage({ params }: { params: { slug: string } }) {
+export default async function CaseStudyPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const project = await getProjectBySlug(params.slug);
   if (!project) notFound();
 

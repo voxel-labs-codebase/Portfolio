@@ -21,7 +21,7 @@ export function useVoxelScene(keyframes: VoxelKeyframe[]) {
  * is how many keyframes the section advances the scene by.
  */
 export function useVoxelSegment(
-  ref: RefObject<HTMLElement>,
+  ref: RefObject<HTMLElement | null>,
   index: number,
   span: number,
   offset: ScrollOffset = ['start end', 'end end'],

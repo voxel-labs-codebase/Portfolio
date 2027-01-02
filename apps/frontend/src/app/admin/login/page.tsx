@@ -65,8 +65,8 @@ export default function AdminLogin() {
         <div className="w-full max-w-[420px] flex flex-col gap-8">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2.5">
-              <img src="/logo-icon.png" alt="" className="w-7 h-7 object-contain" />
-              <span className="text-fg text-lg font-semibold tracking-tight">Voxel Labs</span>
+              <img src="/logo-mark.svg" alt="" className="w-7 h-7 object-contain" />
+              <span className="text-fg text-lg font-semibold tracking-tight">Senvis Labs</span>
             </div>
             <BuildText
               as="h1"

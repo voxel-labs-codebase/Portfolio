@@ -19,7 +19,7 @@ export function pageMeta({
   image?: string;
 }): Metadata {
   const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
-  const images = [image ?? '/og'];
+  const images = [image ?? '/og.png'];
   return {
     title: title ?? { absolute: fullTitle },
     description,

@@ -7,7 +7,8 @@ import { requireAuth } from '@/lib/auth';
 const EDITABLE = ['quote', 'name', 'role', 'company', 'linkedinUrl', 'published', 'sortOrder'] as const;
 
 // PATCH /api/testimonials/[id] — Admin: edit, publish or unpublish
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const { error } = await requireAuth(request);
   if (error) return error;
   const body = await request.json();
@@ -23,7 +24,8 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 }
 
 // DELETE /api/testimonials/[id] — Admin
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const { error } = await requireAuth(request);
   if (error) return error;
   try {

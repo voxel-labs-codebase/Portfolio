@@ -10,15 +10,15 @@ const trimSlash = (s: string) => s.replace(/\/+$/, '');
 export const SITE_URL = trimSlash(
   process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
-    'https://voxel-lab.vercel.app',
+    'https://voxel-labs-portfolio.bus-tracker-app.workers.dev',
 );
 
 export const SITE = {
-  name: 'Voxel Labs',
+  name: 'Senvis Labs',
   tagline: 'Computer vision, robotics and edge AI for industry',
   description:
-    'Voxel Labs builds computer vision, robotics and edge AI systems for manufacturers, FMCG producers and warehouses: from a 2 to 4 week proof of concept to a supported production deployment.',
-  /** Public contact address. Switch to an address on the company domain (e.g. hello@voxellabs.ai) once it exists. */
+    'Senvis Labs builds computer vision, robotics and edge AI systems for manufacturers, FMCG producers and warehouses: from a 2 to 4 week proof of concept to a supported production deployment.',
+  /** Public contact address. Switch to an address on the company domain once it exists. */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'voxellabs.info@gmail.com',
   phone: { display: '+94 70 646 5898', href: 'tel:+94706465898' },
   /** City shown in the footer; `address` is the full registered address (optional). */
@@ -30,7 +30,7 @@ export const SITE = {
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || '',
   social: {
     linkedin: 'https://www.linkedin.com/company/voxel-labs-innovations/',
-    github: '', // e.g. 'https://github.com/voxel-labs'
+    github: '', // e.g. 'https://github.com/your-org'
   },
   /** Industries we serve, used in copy and metadata. */
   industries: ['Manufacturing', 'FMCG & packaging', 'Warehousing & logistics'],

@@ -6,14 +6,16 @@ import { requireAuth } from '@/lib/auth';
 import { withMediaUrls } from '@/lib/media';
 
 // GET /api/projects/[id] — Public: get single project
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const project = await prisma.project.findUnique({ where: { id: params.id } });
   if (!project) return NextResponse.json({ message: 'Project not found' }, { status: 404 });
   return NextResponse.json(withMediaUrls(project));
 }
 
 // PATCH /api/projects/[id] — Auth: update project
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const { error } = await requireAuth(request);
   if (error) return error;
 
@@ -27,7 +29,8 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 }
 
 // DELETE /api/projects/[id] — Auth: delete project
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const { error } = await requireAuth(request);
   if (error) return error;
 

@@ -7,7 +7,7 @@ export const revalidate = 300;
 export const metadata = pageMeta({
   title: 'Projects',
   description:
-    'Computer vision, robotics and machine learning systems built by Voxel Labs: what each one does, how it is built and what it achieved.',
+    'Computer vision, robotics and machine learning systems built by Senvis Labs: what each one does, how it is built and what it achieved.',
   path: '/projects',
 });
 

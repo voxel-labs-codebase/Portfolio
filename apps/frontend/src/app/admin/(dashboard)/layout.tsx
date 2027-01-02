@@ -56,7 +56,7 @@ export default function AdminLayout({
     return (
       <div className="w-full min-h-[100dvh] grid place-items-center">
         <div className="flex items-center gap-3 text-fgMuted text-sm">
-          <img src="/logo-icon.png" alt="" className="w-6 h-6 animate-pulse" />
+          <img src="/logo-mark.svg" alt="" className="w-6 h-6 animate-pulse" />
           Checking access
         </div>
       </div>
@@ -84,8 +84,8 @@ export default function AdminLayout({
     <nav className="h-full flex flex-col justify-between gap-8 p-4">
       <div className="flex flex-col gap-8">
         <Link href="/admin" className="flex items-center gap-2.5 px-3 pt-2 group">
-          <img src="/logo-icon.png" alt="" className="w-6 h-6 object-contain transition-transform duration-500 group-hover:rotate-90" />
-          <span className="text-fg text-[17px] font-semibold tracking-tight">Voxel Labs</span>
+          <img src="/logo-mark.svg" alt="" className="w-6 h-6 object-contain transition-transform duration-500 group-hover:rotate-90" />
+          <span className="text-fg text-[17px] font-semibold tracking-tight">Senvis Labs</span>
           <span className="ml-auto text-[11px] font-mono text-fgMuted">Admin</span>
         </Link>
 
